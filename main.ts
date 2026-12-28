@@ -1,1 +1,4 @@
-f=require('fs');n=f.readdirSync('/input')[0];f.writeFileSync('/output/'+n.replace('in','out'),f.readFileSync('/input/'+n).map(c=>c^32*(c>64&c<91|c>96&c<123)))
+import { readFileSync, readdirSync, writeFileSync } from 'fs';
+const name = readdirSync('/input')[0], data = readFileSync('/input/'+name);
+data.set(data.map(c=>c^32*(((c|32)-97)>>>0<26)));
+writeFileSync('/output/'+name.replace('in', 'out'), data);
