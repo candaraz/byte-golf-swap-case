@@ -1,1 +1,1 @@
-f=require('fs');n=f.readdirSync('/input')[0];f.writeFileSync('/output/'+n.replace('in','out'),f.readFileSync('/input/'+n).map(b=>b^32*(((b|32)-97>>>0)<26)))
+f=require('fs');n=f.readdirSync('/input')[0];f.writeFileSync('/output/'+n.replace('in','out'),f.readFileSync('/input/'+n).map(c=>c^32*(c>64&c<91|c>96&c<123)))
