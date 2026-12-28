@@ -1,11 +1,7 @@
 const fs = require("fs");
-const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const name = fs.readdirSync(inputDir)[0];
-const data = fs.readFileSync(inputDir + "/" + name);
-for (let i = 0; i < data.length; i++) {
-  const b = data[i];
-  if ((b >= 65 && b <= 90) || (b >= 97 && b <= 122)) data[i] = b ^ 32;
-}
-fs.mkdirSync(outputDir, { recursive: true });
-fs.writeFileSync(outputDir + "/" + name.replace(".in", ".out"), data);
+const name = fs.readdirSync("/input")[0];
+const text = fs.readFileSync("/input/" + name, "latin1");
+const swapped = text.replace(/[a-z]/gi, (c) =>
+  String.fromCharCode(c.charCodeAt(0) ^ 32)
+);
+fs.writeFileSync("/output/" + name.replace("in", "out"), swapped, "latin1");
