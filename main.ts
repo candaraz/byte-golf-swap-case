@@ -1,7 +1,7 @@
-const fs = require("fs");
-const name = fs.readdirSync("/input")[0];
-const text = fs.readFileSync("/input/" + name, "latin1");
-const swapped = text.replace(/[a-z]/gi, (c) =>
-  String.fromCharCode(c.charCodeAt(0) ^ 32)
+f = require("fs");
+n = f.readdirSync("/input")[0];
+d = f.readFileSync("/input/" + n);
+f.writeFileSync(
+  "/output/" + n.replace("in", "out"),
+  d.map((b) => ((b | 32) > 96 && (b | 32) < 123 ? b ^ 32 : b))
 );
-fs.writeFileSync("/output/" + name.replace("in", "out"), swapped, "latin1");
